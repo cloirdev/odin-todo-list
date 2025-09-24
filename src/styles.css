@@ -1,0 +1,250 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  color: inherit;
+  text-decoration: none;
+  list-style-type: none;
+}
+
+:root {
+  --background: #101114;
+  --primary-color: #1c1d20;
+  --secondary-color: #4a4d57;
+  --accent-color: #00ffc4;
+  --text-color: #f9f9f9;
+  --delete-color: red;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  font-size: 1.2rem;
+  color: var(--text-color);
+  background-color: var(--background);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+button {
+  border: none;
+  background-color: transparent;
+  font-weight: bold;
+  cursor: pointer;
+  color: var(--accent-color);
+}
+
+input {
+  border: none;
+  background-color: transparent;
+  outline: none;
+  border-bottom: 2px solid var(--accent-color);
+  padding: 0.2rem;
+}
+
+li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--accent-color);
+}
+
+li:hover button {
+  opacity: 1;
+}
+
+h1 {
+  text-align: center;
+  color: var(--accent-color);
+  margin: 1rem 0 2rem;
+}
+
+#wrapper {
+  display: grid;
+  min-height: 70vh;
+  justify-self: center;
+  align-self: center;
+  gap: 3rem;
+  grid-template-columns: 0.5fr 1fr;
+  width: 80vw;
+  height: auto;
+}
+
+#project-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  gap: 2rem;
+}
+
+#project-list {
+  margin: 0 auto;
+  width: 80%;
+}
+
+.custom-checkbox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--accent-color);
+  border-radius: 50%;
+  width: 1rem;
+  height: 1rem;
+}
+
+.custom-checkbox svg {
+  color: var(--accent-color);
+}
+
+ul[data-projects] {
+  display: grid;
+  gap: 0.4rem;
+}
+
+ul[data-projects] li {
+  min-width: 200px;
+}
+
+input[type="checkbox"] {
+  display: none;
+}
+
+input[type="checkbox"]:checked ~ .custom-checkbox {
+  background-color: var(--accent-color);
+}
+
+input[type="checkbox"]:checked ~ .custom-checkbox::before {
+  color: black;
+  content: "✓";
+  font-size: 1rem;
+  font-weight: bold;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.active-project {
+  font-weight: bold;
+  background-color: var(--accent-color);
+  color: var(--background);
+}
+
+#delete-project-button {
+  padding: 0.8rem;
+  color: var(--delete-color);
+  border: 1px solid var(--delete-color);
+}
+
+#selected-project {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  background-color: var(--primary-color);
+  border-radius: 20px;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+#todo-list {
+  display: grid;
+  gap: 1rem;
+  width: 80%;
+}
+
+label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: start;
+  align-items: center;
+  gap: 1rem;
+}
+
+.todo {
+  min-width: 200px;
+}
+
+.input-container-todo-creation {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.custom-select {
+  position: relative;
+  width: 80px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.select-selected {
+  background-color: var(--secondary-color);
+  color: var(--accent-color);
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+  border-radius: 4px;
+  border: 1px solid var(--accent-color);
+}
+
+.select-items {
+  position: absolute;
+  background-color: var(--secondary-color);
+  margin-top: 5px;
+  width: 100%;
+  z-index: 99;
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
+}
+
+.select-items div {
+  color: var(--text-color);
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+}
+
+.select-items div:hover {
+  background-color: var(--accent-color);
+  color: var(--primary-color);
+}
+
+.select-hide {
+  display: none;
+}
+
+.completed {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+ul[data-todo-list] {
+  width: 80%;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.todo-item .todo-details {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex: 1;
+  padding-left: 1rem;
+}
+
+.todo-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.todo-description {
+  opacity: 0.6;
+}

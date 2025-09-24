@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lista de Tareas</title>
+    <script defer src="./index.js"></script>
+  </head>
+  <body>
+    <h1>Lista de Tareas</h1>
+    <div id="wrapper">
+      <div id="project-container">
+        <h2>Proyectos</h2>
+        <ul data-projects></ul>
+        <div class="input-container">
+          <input
+            type="text"
+            data-new-project-input
+            placeholder="Nuevo proyecto"
+          />
+          <button data-new-project-button>+</button>
+        </div>
+        <button data-delete-project-button>Eliminar proyecto</button>
+      </div>
+      <div id="selected-project">
+        <h2 id="selected-project-title"></h2>
+        <ul data-todo-list></ul>
+        <div class="input-container-todo-creation">
+          <input type="text" placeholder="Nueva Tarea" data-new-todo-title />
+          <input
+            type="text"
+            placeholder="Descripción"
+            data-new-todo-description
+          />
+          <input type="date" data-new-todo-duedate />
+          <div class="custom-select" data-new-todo-priority>
+            <div class="select-selected" data-value="baja">Baja</div>
+            <div class="select-items select-hide">
+              <div data-value="baja">Baja</div>
+              <div data-value="media">Media</div>
+              <div data-value="alta">Alta</div>
+            </div>
+          </div>
+          <button data-new-todo-button-complete>+</button>
+        </div>
+        <button data-clear-completed-todos>Borrar tareas completadas</button>
+      </div>
+    </div>
+    <template id="todo-template">
+      <li class="todo-item">
+        <label>
+          <input type="checkbox" name="checkbox" class="todo-checkbox" />
+          <div class="custom-checkbox"></div>
+        </label>
+        <div class="todo-details">
+          <span class="todo-text">
+            <span class="todo-title"></span>
+            <span class="todo-description"></span>
+          </span>
+          <span class="todo-duedate"></span>
+          <div class="custom-select" data-todo-priority-select>
+            <div class="select-selected"></div>
+            <div class="select-items select-hide">
+              <div data-value="baja">Baja</div>
+              <div data-value="media">Media</div>
+              <div data-value="alta">Alta</div>
+            </div>
+          </div>
+        </div>
+        <button class="delete-todo" data-action="delete-todo">X</button>
+      </li>
+    </template>
+  </body>
+</html>
